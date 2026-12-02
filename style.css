@@ -1341,3 +1341,25 @@ main {
   opacity: 1;
   transform: translateY(0);
 }
+btn-icon-obs {
+  background: #f0fdfa;
+  color: #073734;
+  border: 1px solid rgba(7, 55, 52, 0.25);
+}
+
+.btn-icon-obs.has-obs {
+  background: #073734;
+  color: #ffffff;
+  border-color: #073734;
+}
+
+.task-obs-box {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border-left: 3px solid #073734;
+  font-size: 0.84rem;
+  color: #334155;
+  cursor: pointer;
+}
