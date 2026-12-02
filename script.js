@@ -1,4 +1,3 @@
-JavaScript
 const LOCAL_BACKUP_KEY = "fechamento_contabil_v8_backup";
 const PIN_SESSION_KEY = "fechamento_contabil_pin_ok";
 const FIRESTORE_COLLECTION = "paineis_contabilidade";
