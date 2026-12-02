@@ -3,7 +3,7 @@ const PIN_SESSION_KEY = "fechamento_contabil_pin_ok";
 const FIRESTORE_COLLECTION = "paineis_contabilidade";
 const FIRESTORE_DOC_ID = "fechamento_mensal_equipe";
 
-// Calendário de Novembro/2026 até Dezembro/2028 (26 meses)
+// Calendário de Outubro/2026 até Dezembro/2028
 const COMPETENCIAS = [
   "Outubro / 2026",
   "Novembro / 2026",
@@ -108,7 +108,6 @@ function createInitialState() {
   };
 }
 
-// A competência selecionada na tela fica individual por usuário (para 2 pessoas olharem meses diferentes sem conflito)
 let currentCompetencia = COMPETENCIAS[0];
 let state = loadLocalBackup();
 let expandedTaskIds = new Set();
@@ -117,7 +116,6 @@ let expandedReportIds = new Set();
 let db = null;
 let docRef = null;
 let isFirebaseReady = false;
-let isSavingToCloud = false;
 
 function normalizeState(raw) {
   const base = createInitialState();
@@ -189,7 +187,6 @@ function initFirebaseRealtime() {
 
     updateSyncBadge("connecting", "Sincronizando...");
 
-    // Escuta em tempo real: qualquer mudança feita por outro assistente atualiza a tela imediatamente
     docRef.onSnapshot((snapshot) => {
       if (snapshot.exists) {
         const cloudData = snapshot.data();
@@ -197,7 +194,6 @@ function initFirebaseRealtime() {
         localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(state));
         renderAll();
       } else {
-        // Primeira vez que o banco é acessado: grava a estrutura inicial na nuvem
         docRef.set(state).catch(err => console.error("Erro ao criar documento inicial:", err));
       }
       updateSyncBadge("online", "Ao Vivo • Nuvem");
@@ -218,11 +214,9 @@ function getActiveMonthData() {
 }
 
 function saveState() {
-  // Atualiza a tela e o backup local instantaneamente
   localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(state));
   renderAll();
 
-  // Envia para o Firebase Firestore para refletir para os outros 4 assistentes e o gestor
   if (isFirebaseReady && docRef) {
     updateSyncBadge("connecting", "Salvando...");
     docRef.set({
@@ -377,7 +371,6 @@ function renderDashboard() {
   document.getElementById("segPending").style.width = (total ? (pending / total) * 100 : 0) + "%";
   document.getElementById("segNotStarted").style.width = (total ? (notStarted / total) * 100 : 0) + "%";
 
-  // Donut SVG
   document.getElementById("donutCenterPct").textContent = pctDone + "%";
   const segments = [
     { label: "Concluído", count: done, pct: pctDone, color: "#059669" },
@@ -406,7 +399,6 @@ function renderDashboard() {
     </div>
   `).join("");
 
-  // Barras por Área Contábil
   document.getElementById("areaBarsContainer").innerHTML = state.areas.map((area, idx) => {
     const list = tasks.filter(t => t.area === area);
     const areaDone = list.filter(t => t.status === "concluido").length;
