@@ -3,7 +3,7 @@ const PIN_SESSION_KEY = "fechamento_contabil_pin_ok";
 const FIRESTORE_COLLECTION = "paineis_contabilidade";
 const FIRESTORE_DOC_ID = "fechamento_mensal_equipe";
 
-// Calendário de Outubro/2026 até Dezembro/2028
+// Calendário de Novembro/2026 até Dezembro/2028 (26 meses)
 const COMPETENCIAS = [
   "Outubro / 2026",
   "Novembro / 2026",
@@ -45,38 +45,38 @@ const DEFAULT_AREAS = [
 
 // Modelo padrão das 32 tarefas
 const BASE_TASKS_TEMPLATE = [
-  { id: 1, name: "Pré-lançamentos (entradas e Saídas)", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 2, name: "Apuração SPED", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", obs: "", subfolders: [] },
-  { id: 3, name: "Reclassificação da Receita de Verbas", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 4, name: "Lançamento de Custos", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 5, name: "Análise de Benfeitoria e lançamento de Amortização", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 6, name: "Imobilizado e Depreciação", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 7, name: "Folha", area: "Pessoal & Provisões", status: "nao_iniciado", owner: "DP / Contabilidade", obs: "", subfolders: [] },
-  { id: 8, name: "Contabilização", area: "Pessoal & Provisões", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 9, name: "Contabilizar os Juros e Amortização Arrendamento", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 10, name: "Empréstimo", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", obs: "", subfolders: [] },
-  { id: 11, name: "Parcelamento", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", obs: "", subfolders: [] },
-  { id: 12, name: "Composição Faturamento Mensal", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "Faturamento", obs: "", subfolders: [] },
-  { id: 13, name: "Fundo Fixo", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", obs: "", subfolders: [] },
-  { id: 14, name: "CTE", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", obs: "", subfolders: [] },
-  { id: 15, name: "Caixa Geral", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "ML", obs: "", subfolders: [] },
-  { id: 16, name: "Importação", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", obs: "", subfolders: [] },
-  { id: 17, name: "Conciliação ISS", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", obs: "", subfolders: [] },
-  { id: 18, name: "Adiantamentos", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "ML", obs: "", subfolders: [] },
-  { id: 19, name: "Bancos", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 20, name: "Aplicações Financeiras", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", obs: "", subfolders: [] },
-  { id: 21, name: "Pré-lançamento (Financeiro)", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", obs: "", subfolders: [] },
-  { id: 22, name: "Fornecedores", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 23, name: "Clientes", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "ML", obs: "", subfolders: [] },
-  { id: 24, name: "Diferença de D x C", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 25, name: "Provisão de Contingências", area: "Pessoal & Provisões", status: "nao_iniciado", owner: "Jurídico / Contab.", obs: "", subfolders: [] },
-  { id: 26, name: "Receita de Frete", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 27, name: "FINIMP", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", obs: "", subfolders: [] },
-  { id: 28, name: "Reclassificação de Aluguel", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "ML", obs: "", subfolders: [] },
-  { id: 29, name: "Provisão de Aluguel a receber", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 30, name: "PIS E COFINS", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", obs: "", subfolders: [] },
-  { id: 31, name: "SEGUROS", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] },
-  { id: 32, name: "Provisões fornecedores", area: "Pessoal & Provisões", status: "nao_iniciado", owner: "Contabilidade", obs: "", subfolders: [] }
+  { id: 1, name: "Pré-lançamentos (entradas e Saídas)", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 2, name: "Apuração SPED", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", subfolders: [] },
+  { id: 3, name: "Reclassificação da Receita de Verbas", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 4, name: "Lançamento de Custos", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 5, name: "Análise de Benfeitoria e lançamento de Amortização", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 6, name: "Imobilizado e Depreciação", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 7, name: "Folha", area: "Pessoal & Provisões", status: "nao_iniciado", owner: "DP / Contabilidade", subfolders: [] },
+  { id: 8, name: "Contabilização", area: "Pessoal & Provisões", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 9, name: "Contabilizar os Juros e Amortização Arrendamento", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 10, name: "Empréstimo", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", subfolders: [] },
+  { id: 11, name: "Parcelamento", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", subfolders: [] },
+  { id: 12, name: "Composição Faturamento Mensal", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "Faturamento", subfolders: [] },
+  { id: 13, name: "Fundo Fixo", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", subfolders: [] },
+  { id: 14, name: "CTE", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", subfolders: [] },
+  { id: 15, name: "Caixa Geral", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "ML", subfolders: [] },
+  { id: 16, name: "Importação", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", subfolders: [] },
+  { id: 17, name: "Conciliação ISS", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", subfolders: [] },
+  { id: 18, name: "Adiantamentos", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "ML", subfolders: [] },
+  { id: 19, name: "Bancos", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 20, name: "Aplicações Financeiras", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", subfolders: [] },
+  { id: 21, name: "Pré-lançamento (Financeiro)", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", subfolders: [] },
+  { id: 22, name: "Fornecedores", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 23, name: "Clientes", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "ML", subfolders: [] },
+  { id: 24, name: "Diferença de D x C", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 25, name: "Provisão de Contingências", area: "Pessoal & Provisões", status: "nao_iniciado", owner: "Jurídico / Contab.", subfolders: [] },
+  { id: 26, name: "Receita de Frete", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 27, name: "FINIMP", area: "Financeiro & Bancos", status: "nao_iniciado", owner: "Financeiro", subfolders: [] },
+  { id: 28, name: "Reclassificação de Aluguel", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "ML", subfolders: [] },
+  { id: 29, name: "Provisão de Aluguel a receber", area: "Receitas & Faturamento", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 30, name: "PIS E COFINS", area: "Fiscal & Tributário", status: "nao_iniciado", owner: "Fiscal", subfolders: [] },
+  { id: 31, name: "SEGUROS", area: "Patrimonial & Custos", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] },
+  { id: 32, name: "Provisões fornecedores", area: "Pessoal & Provisões", status: "nao_iniciado", owner: "Contabilidade", subfolders: [] }
 ];
 
 // Lista dos 6 relatórios pendentes
@@ -108,6 +108,7 @@ function createInitialState() {
   };
 }
 
+// A competência selecionada na tela fica individual por usuário (para 2 pessoas olharem meses diferentes sem conflito)
 let currentCompetencia = COMPETENCIAS[0];
 let state = loadLocalBackup();
 let expandedTaskIds = new Set();
@@ -116,6 +117,7 @@ let expandedReportIds = new Set();
 let db = null;
 let docRef = null;
 let isFirebaseReady = false;
+let isSavingToCloud = false;
 
 function normalizeState(raw) {
   const base = createInitialState();
@@ -133,10 +135,7 @@ function normalizeState(raw) {
     } else {
       if (!Array.isArray(months[comp].tasks)) months[comp].tasks = clone(BASE_TASKS_TEMPLATE);
       if (!Array.isArray(months[comp].reports)) months[comp].reports = clone(BASE_REPORTS_TEMPLATE);
-      months[comp].tasks.forEach(t => {
-        if (!Array.isArray(t.subfolders)) t.subfolders = [];
-        if (typeof t.obs !== "string") t.obs = "";
-      });
+      months[comp].tasks.forEach(t => { if (!Array.isArray(t.subfolders)) t.subfolders = []; });
       months[comp].reports.forEach(r => { if (!Array.isArray(r.subfolders)) r.subfolders = []; });
     }
   });
@@ -187,6 +186,7 @@ function initFirebaseRealtime() {
 
     updateSyncBadge("connecting", "Sincronizando...");
 
+    // Escuta em tempo real: qualquer mudança feita por outro assistente atualiza a tela imediatamente
     docRef.onSnapshot((snapshot) => {
       if (snapshot.exists) {
         const cloudData = snapshot.data();
@@ -194,6 +194,7 @@ function initFirebaseRealtime() {
         localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(state));
         renderAll();
       } else {
+        // Primeira vez que o banco é acessado: grava a estrutura inicial na nuvem
         docRef.set(state).catch(err => console.error("Erro ao criar documento inicial:", err));
       }
       updateSyncBadge("online", "Ao Vivo • Nuvem");
@@ -214,9 +215,11 @@ function getActiveMonthData() {
 }
 
 function saveState() {
+  // Atualiza a tela e o backup local instantaneamente
   localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(state));
   renderAll();
 
+  // Envia para o Firebase Firestore para refletir para os outros 4 assistentes e o gestor
   if (isFirebaseReady && docRef) {
     updateSyncBadge("connecting", "Salvando...");
     docRef.set({
@@ -371,6 +374,7 @@ function renderDashboard() {
   document.getElementById("segPending").style.width = (total ? (pending / total) * 100 : 0) + "%";
   document.getElementById("segNotStarted").style.width = (total ? (notStarted / total) * 100 : 0) + "%";
 
+  // Donut SVG
   document.getElementById("donutCenterPct").textContent = pctDone + "%";
   const segments = [
     { label: "Concluído", count: done, pct: pctDone, color: "#059669" },
@@ -399,6 +403,7 @@ function renderDashboard() {
     </div>
   `).join("");
 
+  // Barras por Área Contábil
   document.getElementById("areaBarsContainer").innerHTML = state.areas.map((area, idx) => {
     const list = tasks.filter(t => t.area === area);
     const areaDone = list.filter(t => t.status === "concluido").length;
@@ -564,7 +569,6 @@ function renderTasks() {
       t.name.toLowerCase().includes(query) ||
       (t.owner && t.owner.toLowerCase().includes(query)) ||
       (t.area && t.area.toLowerCase().includes(query)) ||
-      (t.obs && t.obs.toLowerCase().includes(query)) ||
       t.subfolders.some(s => s.name.toLowerCase().includes(query));
     const matchStatus = statusFilter === "ALL" || t.status === statusFilter;
     const matchArea = areaFilter === "ALL" || t.area === areaFilter;
@@ -584,7 +588,6 @@ function renderTasks() {
     const isDone = task.status === "concluido";
     const isExpanded = expandedTaskIds.has(task.id);
     const subDone = task.subfolders.filter(s => s.status === "concluido").length;
-    const hasObs = Boolean(task.obs && task.obs.trim());
 
     return `
       <div class="task-card status-${task.status}">
@@ -605,18 +608,10 @@ function renderTasks() {
                 </span>
                 ${task.subfolders.length > 0 ? `<span class="tag-sub" onclick="toggleExpandTask(${task.id})">📂 ${subDone}/${task.subfolders.length} subpastas</span>` : ""}
               </div>
-              ${hasObs ? `
-                <div class="task-obs-box" onclick="openObsTaskModal(${task.id})" title="Clique para editar observação">
-                  💬 <strong>Obs.:</strong> ${escapeHtml(task.obs)}
-                </div>
-              ` : ""}
             </div>
           </div>
 
           <div class="task-right">
-            <button class="btn btn-icon-obs ${hasObs ? 'has-obs' : ''}" onclick="openObsTaskModal(${task.id})" title="Adicionar ou editar observação">
-              📝 Obs.
-            </button>
             <button class="btn btn-icon-edit" onclick="openEditTaskModal(${task.id})" title="Editar título, responsável ou área">
               ✏️ Editar
             </button>
@@ -670,37 +665,6 @@ function renderTasks() {
       </div>
     `;
   }).join("");
-}
-
-function openObsTaskModal(taskId) {
-  const { tasks } = getActiveMonthData();
-  const t = tasks.find(x => x.id === taskId);
-  if (!t) return;
-
-  document.getElementById("obsTaskId").value = t.id;
-  document.getElementById("obsTaskNumLabel").textContent = t.id;
-  document.getElementById("obsTaskNameLabel").textContent = t.name;
-  document.getElementById("obsTaskInput").value = t.obs || "";
-
-  document.getElementById("obsTaskModal").classList.add("open");
-  document.getElementById("obsTaskInput").focus();
-}
-
-function closeObsTaskModal() {
-  document.getElementById("obsTaskModal").classList.remove("open");
-}
-
-function saveTaskObs() {
-  const taskId = Number(document.getElementById("obsTaskId").value);
-  const newObs = document.getElementById("obsTaskInput").value.trim();
-  const { tasks } = getActiveMonthData();
-  const t = tasks.find(x => x.id === taskId);
-  if (!t) return;
-
-  t.obs = newObs;
-  closeObsTaskModal();
-  saveState();
-  showToast(newObs ? "Observação salva!" : "Observação removida.");
 }
 
 function openEditTaskModal(taskId) {
@@ -1142,7 +1106,6 @@ function saveNewTask() {
       area,
       status: "nao_iniciado",
       owner,
-      obs: "",
       subfolders: []
     });
   }
