@@ -1362,4 +1362,8 @@ btn-icon-obs {
   font-size: 0.84rem;
   color: #334155;
   cursor: pointer;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.45;
 }
