@@ -197,9 +197,7 @@
           </select>
           <select id="filterAreaSelect" class="select-input" onchange="renderTasks()"></select>
         </div>
-        <div class="toolbar-footer">
-          <span>💡 Clique no <strong>título</strong>, no <strong>responsável</strong> ou em <strong>Editar</strong> para alterar. Todas as edições atualizam ao vivo para toda a equipe.</span>
-        </div>
+       
       </div>
 
       <div id="tasksListContainer" class="task-list"></div>
@@ -299,9 +297,7 @@
           <label>Observação / Ponto de Atenção</label>
           <textarea id="obsTaskInput" class="text-input" rows="4" style="resize: vertical;"></textarea>
         </div>
-        <div class="modal-note">
-          ℹ️ A observação fica salva na competência atual e sincronizada em tempo real com a equipe.
-        </div>
+      
         <div class="modal-actions">
           <button class="btn" onclick="closeObsTaskModal()">Cancelar</button>
           <button class="btn btn-primary" onclick="saveTaskObs()">Salvar Observação</button>
@@ -351,9 +347,7 @@
           <label>Nome da Área Contábil</label>
           <input type="text" id="newAreaNameInput" class="text-input" placeholder="Ex: Controladoria & Custos" />
         </div>
-        <div class="modal-note">
-          ℹ️ A nova área ficará disponível imediatamente no Dashboard, nos filtros e nas opções de seleção ao criar ou editar tarefas.
-        </div>
+       
         <div class="modal-actions">
           <button class="btn" onclick="closeNewAreaModal()">Cancelar</button>
           <button class="btn btn-primary" onclick="saveNewArea()">Criar Área</button>
@@ -374,9 +368,7 @@
           <label>Novo Nome da Área Contábil</label>
           <input type="text" id="editAreaNameInput" class="text-input" placeholder="Ex: Fiscal & Tributário" />
         </div>
-        <div class="modal-note">
-          ℹ️ O nome será atualizado no Dashboard, nos filtros e em todas as tarefas deste mês e dos próximos.
-        </div>
+       
         <div class="modal-actions">
           <button class="btn" onclick="closeEditAreaModal()">Cancelar</button>
           <button class="btn btn-primary" onclick="saveEditedArea()">Atualizar Área</button>
@@ -400,9 +392,7 @@
           <label>Existem <strong id="deleteAreaTaskCount"></strong> tarefas vinculadas a esta área. Para qual área deseja transferi-las neste mês e nos próximos?</label>
           <select id="deleteAreaTargetSelect" class="select-input"></select>
         </div>
-        <div class="modal-note">
-          ℹ️ A área será removida do painel e das listas de seleção em todas as competências.
-        </div>
+      
         <div class="modal-actions">
           <button class="btn" onclick="closeDeleteAreaModal()">Cancelar</button>
           <button class="btn btn-danger" onclick="confirmDeleteArea()">Excluir Área</button>
